@@ -13,7 +13,7 @@ The two available graph nodes are:
 A series is a data-storage object that can hold one collection of data. A series must be added to an appropriate graph for the data to be represented visually. 
 ![image](https://github.com/user-attachments/assets/c6be0bc1-c91c-40e0-a7b5-80e64e02c27f)\
 All Series2D nodes work with the Graph2D while the HistogramSeries only works with a Histogram.
-
+***
 ## Graph2D
 ### 1. Instantiating a Graph2D
 A Graph2D node can be added in the scene tree:\
@@ -46,4 +46,32 @@ var vector2_array : Array[Vector2] = [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Ve
 area_series.set_data(PackedVector2Array(vector2_array))
 line_series.set_data_from_Vector2_array(vector2_array)
 ```
+***
 ## Histogram
+### 1. Instantiating a Histogram
+A Histogram node can be added in the scene tree:\
+![image](https://github.com/user-attachments/assets/17d37488-f73b-45ca-83e3-27cccd04dd1e)\
+or through a script:
+```GDScript
+var histogram = Histogram.new()
+add_child(histogram)
+```
+### 2. Attaching a HistogramSeries to the graph
+To attach a **HistogramSeries** node to this graph, you can either add the node as a child in the scene tree (as shown in the above image) or create the series in script and use the `add_series()` method available for all graphs:
+```GDScript
+hist_series = HistogramSeries.new(Color(0, 0, 1, 0.5))
+histogram.add_series(hist_series)
+```
+*Note that only a **HistogramSeries** series will be recognized by a Histogram node.
+
+### 3. Adding data to the HistogramSeries
+All HistogramSeries nodes can receive data through the editor or through script.\
+**Editor**: data can be manually entered in the inspector as shown here:\
+![image](https://github.com/user-attachments/assets/57fe8389-f8ff-4745-bf52-31e27c628b7a) \
+**Script**: data can be added to a HistogramSeries using the following methods
+```GDScript
+var data_array : Array[float] = [1, 1, 2.0, 3, 5]
+hist_series.add_point(10.0)
+hist_series.add_array(data_array)
+hist_series.set_data(data_array)
+```
